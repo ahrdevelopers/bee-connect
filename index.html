@@ -1,0 +1,147 @@
+<!-- 1765883230939 -->
+<!DOCTYPE html>
+<html>
+
+<head>
+    <script src="./patch/_cloner-v3-39.js"></script>
+<script src="./patch/_cloner-monitor-v1-15.js?/gamemonetize=ubg911/bee-connect/"></script>
+<script src="./patch/gamemonetize/_cloner.js"></script>
+
+    <meta charset="utf-8">
+
+    <title>BeeConnect</title>
+
+    <!--http://www.html5rocks.com/en/mobile/mobifying/-->
+    <meta name="viewport" content="width=device-width,user-scalable=no,initial-scale=1, minimum-scale=1,maximum-scale=1" />
+
+    <!--https://developer.apple.com/library/safari/documentation/AppleApplications/Reference/SafariHTMLRef/Articles/MetaTags.html-->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="format-detection" content="telephone=no">
+
+    <!-- force webkit on 360 -->
+    <meta name="renderer" content="webkit" />
+    <meta name="force-rendering" content="webkit" />
+    <!-- force edge on IE -->
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+    <meta name="msapplication-tap-highlight" content="no">
+
+    <!-- force full screen on some browser -->
+    <meta name="full-screen" content="yes" />
+    <meta name="x5-fullscreen" content="true" />
+    <meta name="360-fullscreen" content="true" />
+
+    <!-- force screen orientation on some browser -->
+    <meta name="screen-orientation" content="" />
+    <meta name="x5-orientation" content="">
+
+    <!--fix fireball/issues/3568 -->
+    <!--<meta name="browsermode" content="application">-->
+    <meta name="x5-page-mode" content="app">
+
+    <!--<link rel="apple-touch-icon" href=".png" />-->
+    <!--<link rel="apple-touch-icon-precomposed" href=".png" />-->
+
+    <link rel="stylesheet" type="text/css" href="style-mobile.css" />
+    <link rel="icon" href="favicon.ico" />
+</head>
+
+<body style= "margin: 0px; padding: 0px; overflow: hidden;">
+    <canvas id="GameCanvas" oncontextmenu="event.preventDefault()" tabindex="0"></canvas>
+    <div id="splash">
+        <div class="progress-bar stripes">
+            <span style="width: 0%"></span>
+        </div>
+    </div>
+
+    <!-- <script src="https://embed.gamesnacks.com/assets/js/gamesnacks.js" data-environment="test"></script> -->
+    <script src="https://embed.gamesnacks.com/assets/js/gamesnacks.js"></script>
+    <script type="text/javascript" src="src/assets/scripts/server/gta-amplitude.js"></script>
+    <script src="src/settings.js" charset="utf-8"></script>
+    <script src="main.js" charset="utf-8"></script>
+
+    <script type="text/javascript">
+        (function() {
+            // open web debugger console
+            if (typeof VConsole !== 'undefined') {
+                window.vConsole = new VConsole();
+            }
+
+            var debug = window._CCSettings.debug;
+            var splash = document.getElementById('splash');
+            splash.style.display = 'block';
+
+            function loadScript(moduleName, cb) {
+                function scriptLoaded() {
+                    document.body.removeChild(domScript);
+                    domScript.removeEventListener('load', scriptLoaded, false);
+                    cb && cb();
+                };
+                var domScript = document.createElement('script');
+                domScript.async = true;
+                domScript.src = moduleName;
+                domScript.addEventListener('load', scriptLoaded, false);
+                document.body.appendChild(domScript);
+            }
+
+            loadScript(debug ? 'cocos2d-js.js' : 'cocos2d-js-min.js', function() {
+                if (CC_PHYSICS_BUILTIN || CC_PHYSICS_CANNON) {
+                    loadScript(debug ? 'physics.js' : 'physics-min.js', window.boot);
+                } else {
+                    window.boot();
+                }
+            });
+        })();
+    </script>
+	
+	<script type="text/javascript">
+   window.SDK_OPTIONS = {
+      gameId: "jsgoewk6501r1i64rpwurs6qv4p8zvc8",
+      onEvent: function (a) {
+         switch (a.name) {
+            case "SDK_GAME_PAUSE":
+               // pause game logic / mute audio
+               break;
+            case "SDK_GAME_START":
+               // advertisement done, resume game logic and unmute audio
+               break;
+            case "SDK_READY":
+               // when sdk is ready
+               break;
+         }
+      }
+   };
+(function (a, b, c) {
+   var d = a.getElementsByTagName(b)[0];
+   a.getElementById(c) || (a = a.createElement(b), a.id = c, a.src = "https://api.gamemonetize.com/sdk.js", d.parentNode.insertBefore(a, d))
+})(document, "script", "gamemonetize-sdk"); 
+</script>
+
+<script type="text/javascript">
+        function google_analytics() {
+		 if (typeof sdk !== 'undefined' && sdk.showBanner !== 'undefined') {
+		 sdk.showBanner();
+		 }
+        };
+
+        function google_analytics_ID() {
+            if (typeof sdk !== 'undefined' && sdk.showBanner !== 'undefined') {
+			sdk.showBanner();
+			}
+        };
+
+        setTimeout(function() {
+            google_analytics();
+        }, 1000);
+        setInterval(function() {
+            google_analytics_ID();
+        }, 65000);
+    </script>
+
+<div id="moreg" style="width:30px;height:30px;z-index:80;position:absolute;bottom:1px;left:0%"><a target="_blank" href="https://bizogames.com
+	" title="ИгроУтка - Игры Онлайн Бесплатно!"><img src="https://sybogame.com/images/button.moregames.png.png
+	" width="120" height="30" style="cursor:pointer;" alt="Больше игр"></a></div>
+	
+</body>
+
+</html>
